@@ -177,6 +177,7 @@ func (f *Factory) Get(gvr *client.GVR, fqn string, wait bool, _ labels.Selector)
 	}
 
 	f.waitForCacheSync(ns)
+	f.monitor.Synced(inf)
 	if !inf.Informer().HasSynced() {
 		// Cold cache on a large LIST would report not found, so ask the api server.
 		dial, err := f.client.DynDial()
